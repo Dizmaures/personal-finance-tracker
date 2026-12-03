@@ -4,7 +4,7 @@ import plotly.express as px
 import os
 from datetime import date
 
-# ---------- Setup ----------
+# Setup
 st.set_page_config(page_title="Personal Finance Tracker", layout="wide")
 
 DATA_FILE = "transactions.csv"
@@ -17,7 +17,7 @@ if os.path.exists(DATA_FILE):
 else:
     df = pd.DataFrame(columns=["date", "type", "category", "amount", "note"])
 
-# ---------- Sidebar: Add a new transaction ----------
+# Sidebar: Add a new transaction
 st.sidebar.header("➕ Add a Transaction")
 
 with st.sidebar.form("add_transaction", clear_on_submit=True):
@@ -44,13 +44,13 @@ with st.sidebar.form("add_transaction", clear_on_submit=True):
             st.sidebar.success("Transaction added!")
             st.rerun()
 
-# ---------- Main Page ----------
+# Main Page
 st.title("Personal Finance Tracker")
 
 if df.empty:
     st.info("No transactions yet. Add your first one from the sidebar!")
 else:
-    # --- Summary metrics ---
+    # Summary metrics
     total_income = df.loc[df["type"] == "Income", "amount"].sum()
     total_expense = df.loc[df["type"] == "Expense", "amount"].sum()
     balance = total_income - total_expense
@@ -62,7 +62,7 @@ else:
 
     st.divider()
 
-    # --- Charts ---
+    # Charts
     chart_col1, chart_col2 = st.columns(2)
 
     with chart_col1:
@@ -130,7 +130,7 @@ else:
 
     st.divider()
 
-    # --- Transaction table with inline delete ---
+    # Transaction table with inline delete
     st.subheader("📋 All Transactions")
     st.caption("Check the box next to any row you want to remove, then click **Delete Selected**.")
 
