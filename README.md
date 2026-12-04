@@ -6,7 +6,7 @@ A simple web app for tracking income and expenses, built with Python and Streaml
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=flat-square&logo=plotly&logoColor=white)
 
-![App screenshot](screenshot.png)
+![App screenshot](FinanceTracker.png)
 
 ## Features
 
